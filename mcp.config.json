@@ -1,0 +1,15 @@
+{
+  "targetUrl": "https://rahulshettyacademy.com/seleniumPractise/#/",
+  "browser": "chromium",
+  "contextIsolation": true,
+  "timeouts": {
+    "action": 15000,
+    "navigation": 30000
+  },
+  "tracing": "retain-on-failure",
+  "agentConfig": {
+    "plannerOutput": "docs/ai-plans/cart-plan.md",
+    "generatorTarget": "tests/",
+    "healerDiffDir": "docs/ai-fixes/"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "BDD Playwright Framework with API layer",
+  "scripts": {
+    "test:ui": "npx bddgen && npx playwright test --project=chromium --grep @ui | tee playwright-tests.log",
+    "test:api": "npx bddgen && npx playwright test --project=chromium --grep @api | tee playwright-tests.log",
+    "test:smoke": "npx bddgen && npx playwright test --project=chromium --grep @smoke | tee playwright-tests.log",
+    "test:all": "npx bddgen && npx playwright test | tee playwright-tests.log",
+    "clean": "npx bddgen clean",
+    "mcp:start": "ts-node scripts/start-mcp.ts",
+    "agents:init": "npx playwright-mcp init-agents",
+    "agent:planner": "npx playwright-mcp run planner --config mcp.config.json",
+    "agent:generator": "npx playwright-mcp run generator --config mcp.config.json",
+    "agent:healer": "npx playwright-mcp run healer --config mcp.config.json",
+    "test:healed": "npm run test:all || npm run agent:healer",
+    "report:serve": "npx allure serve ./allure-results"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "@playwright/test": "^1.42.1",
+    "@smithery/cli": "^1.0.0",
+    "@types/node": "^20.11.24",
+    "allure-commandline": "^2.27.0",
+    "allure-playwright": "^2.15.1",
+    "playwright-bdd": "^7.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
